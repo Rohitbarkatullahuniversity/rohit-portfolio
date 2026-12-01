@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Jaiswal — Junior Data Analyst | SQL • Power BI • Python • Excel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #050505;
+      --wire-border: rgba(96, 165, 250, 0.8);
+      --wire-bg: rgba(59, 130, 246, 0.08);
+      --nav-h: 54px;
+
+      /* Synced Continuous Auto-Color Variables (Website Interface + Swarm Cursors) */
+      --theme-accent: #ffffff;
+      --theme-stroke: rgba(255, 255, 255, 0.45);
+      --theme-name-stroke: #ffffff;
+      --theme-btn-bg: #ffffff;
+      --theme-btn-text: #050505;
+      --theme-glow: rgba(255, 255, 255, 0.14);
+      --theme-tint: rgba(255, 255, 255, 0.06);
+      --color-ease: 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden !important;
+      background-color: var(--bg-black);
+      color: #fafafa;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.015em;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ==================== FULLSCREEN 5-SLIDE DECK ==================== */
+    #viewport-frame {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      width: 100vw;
+      height: calc(100vh - var(--nav-h));
+      overflow: hidden;
+    }
+
+    #slides-track {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slide-screen {
+      width: 100vw;
+      height: calc(100vh - var(--nav-h));
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding: 8px 24px 30px 24px;
+    }
+
+    /* ==================== 1. SMOOTH BLUEPRINT WIREFRAMES ==================== */
+    .wf-block {
+      position: relative;
+      z-index: 10;
+      transition: opacity 0.5s ease, background-color var(--color-ease), border-color var(--color-ease), box-shadow var(--color-ease), color var(--color-ease);
+    }
+
+    .wf-block.unvisited {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .wf-block.blueprint {
+      opacity: 1 !important;
+      background-color: var(--wire-bg) !important;
+      border: 1px solid var(--wire-border) !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+    }
+
+    .wf-handle {
+      display: none;
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #050505;
+      border: 1px solid #93c5fd;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .wf-block.blueprint > .wf-handle { display: block; }
+    .wf-tl { top: -3px; left: -3px; }
+    .wf-tr { top: -3px; right: -3px; }
+    .wf-bl { bottom: -3px; left: -3px; }
+    .wf-br { bottom: -3px; right: -3px; }
+
+    .wf-hide-in-wire {
+      transition: opacity 0.55s ease;
+    }
+    .wf-block.blueprint .wf-hide-in-wire {
+      opacity: 0 !important;
+    }
+
+    .typing-caret::after {
+      content: '▍';
+      color: var(--theme-accent);
+      -webkit-text-fill-color: var(--theme-accent);
+      -webkit-text-stroke: 0;
+      margin-left: 3px;
+      animation: blinkCaret 0.55s infinite;
+    }
+    .hollow-watermark .typing-caret::after {
+      color: #60a5fa;
+      -webkit-text-fill-color: #60a5fa;
+      font-size: 0.72em;
+      vertical-align: top;
+    }
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ==================== 2. EXTRA-LARGE HOLLOW "DATA ANALYST" ==================== */
+    #hero-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 34%, var(--theme-tint), transparent 64%);
+      transition: background var(--color-ease), opacity 1s ease;
+      z-index: 0;
+    }
+
+    #hero-watermark-box {
+      z-index: 1 !important;
+      transform: scaleY(1.3);
+      transform-origin: top center;
+      padding: 2px 10px;
+    }
+
+    .hollow-watermark {
+      font-size: clamp(78px, 14.8vw, 208px);
+      line-height: 0.82;
+      letter-spacing: -0.01em;
+      color: transparent;
+      -webkit-text-stroke: 2.3px var(--theme-stroke);
+      filter: drop-shadow(0 0 18px var(--theme-glow));
+      user-select: none;
+      transition: -webkit-text-stroke-color var(--color-ease), filter var(--color-ease);
+    }
+
+    /* ==================== 3. CRISP WHITE-BORDERED "ROHIT." ==================== */
+    .rohit-white-frame {
+      display: inline-block;
+      border: 2.5px solid #ffffff;
+      background-color: #050505;
+      padding: 3px 16px 5px 16px;
+      margin-top: 6px;
+      position: relative;
+      z-index: 25;
+      box-shadow: 0 0 0 6px #050505, 0 0 24px var(--theme-glow);
+      transition: box-shadow var(--color-ease);
+    }
+
+    .rohit-hollow-letters {
+      color: transparent;
+      -webkit-text-stroke: 2.2px var(--theme-name-stroke);
+      letter-spacing: 0.04em;
+      transition: -webkit-text-stroke-color var(--color-ease);
+    }
+
+    /* ==================== 4. UNIFIED THEME-SYNCED INTERFACE CLASSES ==================== */
+    .theme-nav-icon {
+      border-color: var(--theme-accent);
+      color: var(--theme-accent);
+      transition: border-color var(--color-ease), color var(--color-ease);
+    }
+
+    .hero-cta-btn {
+      background-color: var(--theme-btn-bg);
+      color: var(--theme-btn-text);
+      box-shadow: 0 0 22px var(--theme-glow);
+      transition: background-color var(--color-ease), color var(--color-ease), box-shadow var(--color-ease), transform 0.25s ease;
+    }
+    .hero-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .avatar-ring {
+      border: 3px solid var(--theme-accent);
+      background-color: #050505;
+      box-shadow: 0 0 42px var(--theme-glow);
+      transition: border-color var(--color-ease), box-shadow var(--color-ease);
+    }
+    .avatar-inner {
+      filter: grayscale(100%) contrast(114%);
+      background: radial-gradient(circle at 50% 35%, var(--theme-tint), #18181b 55%, #09090b 100%);
+      transition: filter 1.2s ease, background var(--color-ease);
+    }
+    .hero-color-active .avatar-inner {
+      filter: grayscale(0%) contrast(104%);
+    }
+
+    #im-circle path {
+      stroke: var(--theme-accent);
+      transition: stroke var(--color-ease);
+    }
+
+    .hero-bullet-dot {
+      background-color: var(--theme-accent);
+      box-shadow: 0 0 10px var(--theme-glow);
+      transition: background-color var(--color-ease), box-shadow var(--color-ease);
+    }
+
+    .hero-accent-text {
+      color: var(--theme-accent);
+      transition: color var(--color-ease);
+    }
+
+    .theme-badge {
+      background-color: var(--theme-btn-bg);
+      color: var(--theme-btn-text);
+      transition: background-color var(--color-ease), color var(--color-ease);
+    }
+
+    .theme-chip {
+      background-color: var(--theme-tint);
+      color: var(--theme-accent);
+      border: 1px solid var(--theme-accent);
+      transition: background-color var(--color-ease), color var(--color-ease), border-color var(--color-ease);
+    }
+
+    .svg-theme-fill {
+      fill: var(--theme-accent);
+      transition: fill var(--color-ease);
+    }
+    .svg-theme-stroke {
+      stroke: var(--theme-accent);
+      transition: stroke var(--color-ease);
+    }
+
+    .skill-pill {
+      transition: background-color var(--color-ease), color var(--color-ease), border-color var(--color-ease);
+    }
+    .skill-pill.primary-theme,
+    .skill-pill:hover {
+      background-color: var(--theme-btn-bg) !important;
+      color: var(--theme-btn-text) !important;
+      border-color: var(--theme-accent) !important;
+    }
+
+    /* Floating Color Palette Bar */
+    #theme-palette-bar {
+      opacity: 0;
+      transform: translateY(4px) scale(0.92);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    #theme-palette-bar.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .palette-dot {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .palette-dot.active-dot {
+      transform: scale(1.4);
+      box-shadow: 0 0 0 2px #050505, 0 0 0 3.5px #ffffff;
+    }
+
+    /* ==================== 5. SCANLINE, </> BADGE & HUD ==================== */
+    #scan-bundle {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #scan-bundle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 2%, #38bdf8 25%, #93c5fd 50%, #38bdf8 75%, transparent 98%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+    }
+    @keyframes scanBundleSweep {
+      0% { top: 8%; opacity: 0.95; }
+      85% { top: 94%; opacity: 0.85; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .run-scan {
+      animation: scanBundleSweep 1.15s cubic-bezier(0.35, 0, 0.2, 1) forwards;
+    }
+
+    #center-code-badge {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: #09090b;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      z-index: 46;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .nav-item.active {
+      color: var(--theme-accent) !important;
+      font-weight: 600;
+      transition: color var(--color-ease);
+    }
+
+    .dot-btn.active-slide-dot {
+      background-color: var(--theme-accent) !important;
+      transform: scale(1.25);
+      transition: background-color var(--color-ease), transform 0.3s ease;
+    }
+
+    #slide-status-hud {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 48;
+      background: rgba(9, 9, 11, 0.92);
+      border: 1px solid var(--theme-accent);
+      color: #fafafa;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      transition: border-color var(--color-ease), color 0.4s ease;
+    }
+    #slide-status-hud.unlocked {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #a1a1aa;
+    }
+  </style>
+</head>
+<body class="selection:bg-yellow-400 selection:text-black">
+
+  <!-- Opening 5-Line Cyan Scan Bundle -->
+  <div id="scan-bundle">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Opening Center </> Code Badge -->
+  <div id="center-code-badge"></></div>
+
+  <!-- Full-Screen Multiplayer Swarm Cursor Canvas -->
+  <canvas id="swarm-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Right-Side Slide Indicator Dots -->
+  <div id="slide-dots" class="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col gap-2.5">
+    <button data-slide="0" title="Home" class="dot-btn active-slide-dot w-2.5 h-2.5 rounded-full bg-zinc-700 transition cursor-pointer"></button>
+    <button data-slide="1" title="About" class="dot-btn w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-zinc-500 transition cursor-pointer"></button>
+    <button data-slide="2" title="Work" class="dot-btn w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-zinc-500 transition cursor-pointer"></button>
+    <button data-slide="3" title="Stack" class="dot-btn w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-zinc-500 transition cursor-pointer"></button>
+    <button data-slide="4" title="Contact" class="dot-btn w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-zinc-500 transition cursor-pointer"></button>
+  </div>
+
+  <!-- Bottom Slide Lock / Ready Status HUD -->
+  <div id="slide-status-hud">
+    <span id="hud-dot" class="w-2 h-2 rounded-full hero-bullet-dot animate-ping"></span>
+    <span id="hud-text">BUILDING SLIDE 1/5 • SCROLL LOCKED</span>
+  </div>
+
+  <!-- ==================== FIXED TOP NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#050505]/95 backdrop-blur-md border-b border-zinc-900 h-[54px]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-full flex items-center justify-between">
+      <button data-slide="0" class="nav-item active flex items-center gap-2.5 text-[14px] font-semibold tracking-tight text-white cursor-pointer">
+        <span class="theme-nav-icon w-4 h-4 rounded-[3px] border flex items-center justify-center text-[9px] font-mono-code font-bold">R</span>
+        <span>Rohit Jaiswal</span>
+      </button>
+
+      <nav class="flex items-center gap-4 sm:gap-7 text-[13px] text-zinc-400">
+        <button data-slide="1" class="nav-item hover:text-white transition cursor-pointer">About</button>
+        <button data-slide="2" class="nav-item hover:text-white transition cursor-pointer">Work</button>
+        <button data-slide="3" class="nav-item hover:text-white transition cursor-pointer">Stack</button>
+        <button data-slide="4" class="nav-item hover:text-white transition cursor-pointer">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="Rohit_Jaiswal_Resume.pdf" download="Rohit_Jaiswal_Data_Analyst_Resume.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950 border border-zinc-700 hover:border-white text-zinc-200 text-[12px] font-medium rounded-[6px] transition">
+          <span>Resume ⬇</span>
+        </a>
+        <button id="rebuild-btn" class="hero-cta-btn px-3 py-1.5 text-[12px] font-semibold rounded-[6px] cursor-pointer flex items-center gap-1.5">
+          <span>⚡</span>
+          <span class="hidden sm:inline">Swarm Rebuild</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 5 FULLSCREEN SLIDES ==================== -->
+  <div id="viewport-frame">
+    <div id="slides-track">
+
+      <!-- ==================== SLIDE 1: HERO (HOME) ==================== -->
+      <section id="slide-0" class="slide-screen">
+        <div id="hero-ambient"></div>
+
+        <div class="max-w-6xl w-full mx-auto flex flex-col justify-between h-full py-1 sm:py-2">
+          <!-- Extra-Large Edge-to-Edge Hollow DATA ANALYST -->
+          <div class="w-full flex justify-center overflow-visible">
+            <div id="hero-watermark-box" class="wf-block unvisited inline-block relative">
+              <div id="hero-watermark" class="font-display uppercase hollow-watermark whitespace-nowrap relative">
+                <span class="invisible select-none" aria-hidden="true">DATA ANALYST</span>
+                <span class="type-text absolute left-0 top-0" data-text="DATA ANALYST"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center 3-Column Hero Grid (5 - 4 - 3 split for bigger circular portrait) -->
+          <div class="relative z-[15] -mt-3 sm:-mt-6 grid lg:grid-cols-12 gap-4 items-center">
+            <!-- Left: Hello, I'm + Continuous Color Palette + White-Bordered ROHIT. -->
+            <div class="lg:col-span-5 space-y-2.5">
+              <div class="wf-block unvisited p-1">
+                <div class="flex items-center gap-3">
+                  <p class="text-[20px] sm:text-[22px] font-medium text-white leading-tight">
+                    <span class="type-text" data-text="Hello, "></span>
+                    <span class="relative inline-block px-1.5 font-semibold">
+                      <span class="type-text" data-text="I’m"></span>
+                      <svg id="im-circle" class="wf-hide-in-wire absolute -inset-1.5 w-[135%] h-[145%] pointer-events-none" viewBox="0 0 100 60" fill="none">
+                        <path d="M12 32 C10 12, 85 8, 92 28 C98 48, 18 54, 10 34 C7 24, 35 12, 65 13" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                  </p>
+
+                  <!-- Continuous Auto-Cycling Color Palette -->
+                  <div id="theme-palette-bar" class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-zinc-950/95 border border-zinc-800">
+                    <button id="dot-coral"  data-theme="coral"  title="Coral Red"      class="palette-dot w-2.5 h-2.5 rounded-full bg-[#f43f5e] cursor-pointer"></button>
+                    <button id="dot-green"  data-theme="green"  title="Neon Green"     class="palette-dot w-2.5 h-2.5 rounded-full bg-[#22c55e] cursor-pointer"></button>
+                    <button id="dot-cyan"   data-theme="cyan"   title="Electric Cyan"  class="palette-dot w-2.5 h-2.5 rounded-full bg-[#38bdf8] cursor-pointer"></button>
+                    <button id="dot-purple" data-theme="purple" title="Neon Purple"    class="palette-dot w-2.5 h-2.5 rounded-full bg-[#a855f7] cursor-pointer"></button>
+                    <button id="dot-blue"   data-theme="blue"   title="Royal Blue"     class="palette-dot w-2.5 h-2.5 rounded-full bg-[#3b82f6] cursor-pointer"></button>
+                    <button id="dot-pink"   data-theme="pink"   title="Hot Pink"       class="palette-dot w-2.5 h-2.5 rounded-full bg-[#ec4899] cursor-pointer"></button>
+                    <button id="dot-yellow" data-theme="yellow" title="Golden Yellow"  class="palette-dot w-2.5 h-2.5 rounded-full bg-[#facc15] cursor-pointer"></button>
+                  </div>
+                </div>
+
+                <!-- Permanent White Border Box + Color-Synced Hollow ROHIT. -->
+                <div class="rohit-white-frame">
+                  <h1 class="font-display rohit-hollow-letters text-[50px] sm:text-[66px] uppercase leading-[0.92]">
+                    <span class="type-text" data-text="ROHIT."></span>
+                  </h1>
+                </div>
+              </div>
+
+              <div class="wf-block unvisited p-1.5 max-w-[445px] bg-[#050505]/92 rounded-[4px] space-y-1">
+                <div class="flex items-center gap-2 text-[12px] font-semibold text-zinc-200">
+                  <span class="wf-hide-in-wire hero-bullet-dot w-2 h-2 inline-block flex-shrink-0"></span>
+                  <span class="type-text" data-text="Junior Data Analyst • Bhopal, Madhya Pradesh, India"></span>
+                </div>
+                <p class="text-[12px] sm:text-[13px] text-zinc-300 leading-[1.5]">
+                  <span class="type-text" data-text="Hands-on experience in SQL, Power BI, Python & Advanced Excel—analyzing 20,000+ to 38,000+ row datasets into KPI dashboards and relational database architectures."></span>
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="hero-primary-btn" data-slide="2" class="wf-block unvisited hero-cta-btn px-3.5 py-2 text-[12px] font-semibold rounded-[6px] cursor-pointer">
+                  <span class="type-text" data-text="See my work"></span>
+                </button>
+                <a href="Rohit_Jaiswal_Resume.pdf" download="Rohit_Jaiswal_Data_Analyst_Resume.pdf" class="wf-block unvisited px-3.5 py-2 bg-zinc-950 border border-zinc-700 hover:border-white text-zinc-200 text-[12px] font-semibold rounded-[6px] transition">
+                  <span class="type-text" data-text="Download Resume"></span>
+                </a>
+                <button data-slide="1" class="wf-block unvisited px-3 py-2 bg-zinc-950 border border-zinc-800 hover:border-zinc-500 text-zinc-400 hover:text-white text-[12px] font-medium rounded-[6px] transition cursor-pointer">
+                  <span class="type-text" data-text="My journey"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Center Circular Portrait (Bigger 235px Size + Auto .jpg/.jpeg/.png Fallback) -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center">
+              <div class="wf-block unvisited avatar-ring relative w-48 h-48 sm:w-[225px] sm:h-[225px] lg:w-[238px] lg:h-[238px] rounded-full p-1.5">
+                <div class="avatar-inner wf-hide-in-wire w-full h-full rounded-full flex flex-col items-center justify-center text-center overflow-hidden relative">
+                  <img
+                    src="rohit.jpg"
+                    alt="Rohit Jaiswal"
+                    class="w-full h-full object-cover object-top scale-105"
+                    onerror="if(!this.dataset.t){this.dataset.t='1';this.src='rohit.jpeg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='rohit.png';}else{this.style.display='none';document.getElementById('avatar-fallback').style.display='flex';}"
+                  />
+                  <!-- Subtle inner vignette so bright photo blends smoothly into dark UI -->
+                  <div class="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_26px_rgba(0,0,0,0.42)]"></div>
+                  <div id="avatar-fallback" style="display:none;" class="w-full h-full flex-col items-center justify-center">
+                    <span class="font-display text-5xl text-white tracking-wider">RJ</span>
+                    <span class="font-mono-code text-[9.5px] hero-accent-text mt-1 font-bold">DP-600 CERTIFIED</span>
+                  </div>
+                </div>
+                <div class="wf-hide-in-wire absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-zinc-900 border border-zinc-700 rounded-[4px] text-[11px] font-medium text-zinc-200 whitespace-nowrap">
+                  Junior Data Analyst
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 3 Focus Pillars -->
+            <div class="lg:col-span-3 space-y-2">
+              <div class="wf-block unvisited p-2 bg-[#050505]/92 border border-zinc-900/90 rounded-[4px]">
+                <div class="flex items-center gap-2 text-[13px] font-bold text-white">
+                  <span class="wf-hide-in-wire hero-bullet-dot w-2 h-2 inline-block flex-shrink-0"></span>
+                  <span class="type-text" data-text="SQL & Database Design"></span>
+                </div>
+                <p class="text-[11px] text-zinc-400 leading-[1.35] mt-0.5 pl-4">
+                  <span class="type-text" data-text="PostgreSQL, Joins, CTEs, Window Functions & Supabase schemas."></span>
+                </p>
+              </div>
+
+              <div class="wf-block unvisited p-2 bg-[#050505]/92 border border-zinc-900/90 rounded-[4px]">
+                <div class="flex items-center gap-2 text-[13px] font-bold text-white">
+                  <span class="wf-hide-in-wire hero-bullet-dot w-2 h-2 inline-block flex-shrink-0"></span>
+                  <span class="type-text" data-text="BI & KPI Dashboards"></span>
+                </div>
+                <p class="text-[11px] text-zinc-400 leading-[1.35] mt-0.5 pl-4">
+                  <span class="type-text" data-text="Power BI, DAX, Star Schema, Microsoft Fabric & YoY reporting."></span>
+                </p>
+              </div>
+
+              <div class="wf-block unvisited p-2 bg-[#050505]/92 border border-zinc-900/90 rounded-[4px]">
+                <div class="flex items-center gap-2 text-[13px] font-bold text-white">
+                  <span class="wf-hide-in-wire hero-bullet-dot w-2 h-2 inline-block flex-shrink-0"></span>
+                  <span class="type-text" data-text="Python & Excel Analytics"></span>
+                </div>
+                <p class="text-[11px] text-zinc-400 leading-[1.35] mt-0.5 pl-4">
+                  <span class="type-text" data-text="Pandas, NumPy, EDA, XLOOKUP, Power Query & VBA Macros."></span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 3 Metrics Strip -->
+          <div class="relative z-[15] pt-2.5 border-t border-zinc-900 grid grid-cols-3 gap-4 max-w-3xl">
+            <div class="wf-block unvisited p-1 flex items-center gap-3">
+              <div class="font-display text-[28px] sm:text-[36px] hero-accent-text leading-none whitespace-nowrap flex-shrink-0">
+                <span class="type-text" data-text="DP-600"></span>
+              </div>
+              <div class="text-[11px] text-zinc-400 leading-tight">
+                <span class="type-text" data-text="Microsoft Fabric Certified"></span>
+              </div>
+            </div>
+
+            <div class="wf-block unvisited p-1 flex items-center gap-3">
+              <div class="font-display text-[28px] sm:text-[36px] text-white leading-none whitespace-nowrap flex-shrink-0">
+                <span class="type-text" data-text="58K"></span><span class="wf-hide-in-wire hero-accent-text">+</span>
+              </div>
+              <div class="text-[11px] text-zinc-400 leading-tight">
+                <span class="type-text" data-text="Rows Analyzed (SQL & BI)"></span>
+              </div>
+            </div>
+
+            <div class="wf-block unvisited p-1 flex items-center gap-3">
+              <div class="font-display text-[28px] sm:text-[36px] hero-accent-text leading-none whitespace-nowrap flex-shrink-0">
+                <span class="type-text" data-text="2027"></span>
+              </div>
+              <div class="text-[11px] text-zinc-400 leading-tight">
+                <span class="type-text" data-text="BBA (Hons.) • BU Bhopal"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: ABOUT (HOW I GOT HERE) ==================== -->
+      <section id="slide-1" class="slide-screen">
+        <div class="max-w-6xl w-full mx-auto grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="wf-block unvisited p-1">
+              <h2 class="font-display text-[40px] sm:text-[50px] uppercase text-white leading-[0.95]">
+                <span class="type-text" data-text="HOW I GOT HERE"></span>
+              </h2>
+            </div>
+
+            <div class="wf-block unvisited p-1.5">
+              <p class="text-[13px] sm:text-[14px] text-zinc-300 leading-[1.6]">
+                <span class="type-text" data-text="I’m a Junior Data Analyst pursuing Bachelor of Business Administration (BBA Hons.) at Barkatullah Vishwavidyalaya, Bhopal (Expected 2027). Combining business fundamentals with hands-on SQL, Power BI, Python, and Excel lets me focus on metrics that move revenue."></span>
+              </p>
+            </div>
+
+            <div class="wf-block unvisited p-1.5">
+              <p class="text-[13px] sm:text-[14px] text-zinc-300 leading-[1.6]">
+                <span class="type-text" data-text="From auditing 38,000+ bank loan rows and 20,000+ e-commerce sales records to architecting a PostgreSQL B2B database for Vamika Cosmetics and completing the AICTE–IBM SkillsBuild AI Analytics internship, I build clean, decision-ready reporting systems."></span>
+              </p>
+            </div>
+
+            <div class="wf-block unvisited p-1.5 pt-1">
+              <p class="text-[13px] sm:text-[14px] font-semibold text-white leading-[1.5]">
+                <span class="type-text" data-text="Raw rows mean nothing until SQL, Power BI, and clean data modeling turn them into decisions."></span>
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="wf-block unvisited grid sm:grid-cols-12 gap-2 p-3 items-center border-b border-zinc-900">
+              <div class="sm:col-span-3 font-display text-[26px] hero-accent-text leading-none">
+                <span class="type-text" data-text="SEP 2026"></span>
+              </div>
+              <div class="sm:col-span-9 text-[12px] sm:text-[13px] text-zinc-300 leading-relaxed">
+                <span class="type-text" data-text="Data Analytics with AI Intern @ AICTE – IBM SkillsBuild (Bharat Cares) — Applied AI & analytics on structured datasets using IBM Blob Storage."></span>
+              </div>
+            </div>
+
+            <div class="wf-block unvisited grid sm:grid-cols-12 gap-2 p-3 items-center border-b border-zinc-900">
+              <div class="sm:col-span-3 font-display text-[26px] hero-accent-text leading-none">
+                <span class="type-text" data-text="AUG 2026"></span>
+              </div>
+              <div class="sm:col-span-9 text-[12px] sm:text-[13px] text-zinc-300 leading-relaxed">
+                <span class="type-text" data-text="B2B Database Architecture @ Vamika Cosmetics — Designed PostgreSQL & Supabase relational schema for products, customers, orders & inventory."></span>
+              </div>
+            </div>
+
+            <div class="wf-block unvisited grid sm:grid-cols-12 gap-2 p-3 items-center border-b border-zinc-900">
+              <div class="sm:col-span-3 font-display text-[26px] hero-accent-text leading-none">
+                <span class="type-text" data-text="2026"></span>
+              </div>
+              <div class="sm:col-span-9 text-[12px] sm:text-[13px] text-zinc-300 leading-relaxed">
+                <span class="type-text" data-text="Microsoft Certified Fabric Analytics Engineer (DP-600) + 6 verified certifications in SQL, Power BI (Udemy), Python (IITK DG), Excel & Prompt Engineering."></span>
+              </div>
+            </div>
+
+            <div class="wf-block unvisited grid sm:grid-cols-12 gap-2 p-3 items-center">
+              <div class="sm:col-span-3 font-display text-[26px] hero-accent-text leading-none">
+                <span class="type-text" data-text="2027"></span>
+              </div>
+              <div class="sm:col-span-9 text-[12px] sm:text-[13px] text-zinc-300 leading-relaxed">
+                <span class="type-text" data-text="BBA (Hons.) Graduation • Barkatullah Vishwavidyalaya, Bhopal — Open to Junior Data Analyst, BI Developer & MIS roles."></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: WORK (3 FLAGSHIP PROJECTS + 7 CERTIFICATIONS) ==================== -->
+      <section id="slide-2" class="slide-screen">
+        <div class="max-w-6xl w-full mx-auto flex flex-col justify-center h-full">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div>
+              <div class="wf-block unvisited inline-block p-1">
+                <h2 class="font-display text-[34px] sm:text-[42px] uppercase text-white leading-none">
+                  <span class="type-text" data-text="THINGS I’VE SHIPPED"></span>
+                </h2>
+              </div>
+              <div class="wf-block unvisited p-0.5 max-w-lg">
+                <p class="text-[12px] text-zinc-400">
+                  <span class="type-text" data-text="Real-world SQL audits, Power BI KPI dashboards, and PostgreSQL architectures."></span>
+                </p>
+              </div>
+            </div>
+            <a href="https://github.com/Rohitbarkatullahuniversity" target="_blank" class="wf-block unvisited px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 hover:border-white text-zinc-200 font-mono-code text-[11px] rounded-[4px] transition">
+              <span class="type-text" data-text="View GitHub Repos ↗"></span>
+            </a>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 mb-4">
+            <!-- Project 1 -->
+            <article class="wf-block unvisited bg-zinc-950 border border-zinc-800 hover:border-zinc-500 transition rounded-[4px] overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="h-[96px] border-b border-zinc-900 bg-[#070707] flex items-center justify-center">
+                  <svg class="wf-hide-in-wire w-36 h-20" viewBox="0 0 160 80" fill="none">
+                    <rect x="14" y="10" width="132" height="60" rx="4" stroke="#ffffff" stroke-width="1.8"/>
+                    <line x1="14" y1="24" x2="146" y2="24" stroke="#52525b" stroke-width="1.3"/>
+                    <rect x="26" y="46" width="14" height="16" fill="#ffffff"/>
+                    <rect x="46" y="34" width="14" height="28" class="svg-theme-fill"/>
+                    <rect x="66" y="28" width="14" height="34" fill="#ffffff"/>
+                    <path d="M92 54 L110 38 L128 30" class="svg-theme-stroke" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="128" cy="30" r="3.5" class="svg-theme-fill"/>
+                  </svg>
+                </div>
+                <div class="p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="wf-hide-in-wire theme-badge px-2 py-0.5 text-[10px] font-bold rounded-[2px]">20,000+ Rows</span>
+                    <span class="wf-hide-in-wire font-mono-code text-[10px] text-zinc-500">JULY 2026</span>
+                  </div>
+                  <h3 class="font-display text-[20px] uppercase text-white tracking-wide leading-tight">
+                    <span class="type-text" data-text="E-COMMERCE & CAR SALES ANALYTICS"></span>
+                  </h3>
+                  <p class="text-[11.5px] text-zinc-400 leading-[1.45]">
+                    <span class="type-text" data-text="Cleaned and analyzed 20,000+ sales rows in SQL & Excel. Built interactive Power BI dashboards tracking profitability, regional performance & YoY growth."></span>
+                  </p>
+                </div>
+              </div>
+              <div class="wf-hide-in-wire px-4 pb-3.5 flex flex-wrap gap-1.5 font-mono-code text-[9.5px] text-zinc-400">
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">sql</span>
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">power bi</span>
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">excel</span>
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">yoy kpis</span>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="wf-block unvisited bg-zinc-950 border border-zinc-800 hover:border-zinc-500 transition rounded-[4px] overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="h-[96px] border-b border-zinc-900 bg-[#070707] flex items-center justify-center">
+                  <svg class="wf-hide-in-wire w-36 h-20" viewBox="0 0 160 80" fill="none">
+                    <ellipse cx="48" cy="22" rx="24" ry="8" stroke="#ffffff" stroke-width="1.8"/>
+                    <path d="M24 22 V56 C24 62, 72 62, 72 56 V22" stroke="#ffffff" stroke-width="1.8"/>
+                    <path d="M24 39 C24 45, 72 45, 72 39" stroke="#71717a" stroke-width="1.4"/>
+                    <path d="M78 40 H102" class="svg-theme-stroke" stroke-width="2.2" stroke-dasharray="3 2"/>
+                    <rect x="106" y="22" width="32" height="36" rx="3" class="svg-theme-stroke" stroke-width="1.8"/>
+                    <path d="M114 40 L121 47 L131 33" class="svg-theme-stroke" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="wf-hide-in-wire theme-badge px-2 py-0.5 text-[10px] font-bold rounded-[2px]">38,000+ Rows</span>
+                    <span class="wf-hide-in-wire font-mono-code text-[10px] text-zinc-500">JUNE 2026</span>
+                  </div>
+                  <h3 class="font-display text-[20px] uppercase text-white tracking-wide leading-tight">
+                    <span class="type-text" data-text="BANK LOAN & PIZZA SALES ANALYTICS"></span>
+                  </h3>
+                  <p class="text-[11.5px] text-zinc-400 leading-[1.45]">
+                    <span class="type-text" data-text="Audited 38,000+ bank loan records using SQL Joins, CTEs & Window Functions to evaluate funded amounts, loan terms, customer segments & Power BI KPIs."></span>
+                  </p>
+                </div>
+              </div>
+              <div class="wf-hide-in-wire px-4 pb-3.5 flex flex-wrap gap-1.5 font-mono-code text-[9.5px] text-zinc-400">
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">sql</span>
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">ctes & windows</span>
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">power bi</span>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="wf-block unvisited bg-zinc-950 border border-zinc-800 hover:border-zinc-500 transition rounded-[4px] overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="h-[96px] border-b border-zinc-900 bg-[#070707] flex items-center justify-center">
+                  <svg class="wf-hide-in-wire w-36 h-20" viewBox="0 0 160 80" fill="none">
+                    <rect x="16" y="14" width="44" height="22" rx="2" stroke="#ffffff" stroke-width="1.8"/>
+                    <rect x="16" y="46" width="44" height="22" rx="2" stroke="#ffffff" stroke-width="1.8"/>
+                    <rect x="100" y="28" width="44" height="24" rx="2" class="svg-theme-stroke" stroke-width="2"/>
+                    <path d="M60 25 H80 V40 H100" class="svg-theme-stroke" stroke-width="1.8"/>
+                    <path d="M60 57 H80 V40" stroke="#71717a" stroke-width="1.8"/>
+                    <circle cx="80" cy="40" r="3" class="svg-theme-fill"/>
+                  </svg>
+                </div>
+                <div class="p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="wf-hide-in-wire theme-badge px-2 py-0.5 text-[10px] font-bold rounded-[2px]">B2B Database</span>
+                    <span class="wf-hide-in-wire font-mono-code text-[10px] text-zinc-500">AUG 2026 – PRESENT</span>
+                  </div>
+                  <h3 class="font-display text-[20px] uppercase text-white tracking-wide leading-tight">
+                    <span class="type-text" data-text="VAMIKA COSMETICS B2B ARCHITECTURE"></span>
+                  </h3>
+                  <p class="text-[11.5px] text-zinc-400 leading-[1.45]">
+                    <span class="type-text" data-text="Architected a PostgreSQL & Supabase relational database for a wholesale cosmetics platform structuring products, customers, orders, inventory & reporting logic."></span>
+                  </p>
+                </div>
+              </div>
+              <div class="wf-hide-in-wire px-4 pb-3.5 flex flex-wrap gap-1.5 font-mono-code text-[9.5px] text-zinc-400">
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">postgresql</span>
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">supabase</span>
+                <span class="px-2 py-0.5 border border-zinc-800 rounded-[2px]">react</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Compact Bottom Strip: All 7 Verified Certifications -->
+          <div class="wf-block unvisited p-3 bg-zinc-950/95 border border-zinc-800/90 rounded-[4px] flex flex-wrap items-center gap-2">
+            <span class="wf-hide-in-wire font-mono-code text-[10px] font-bold hero-accent-text uppercase tracking-wider mr-1">7 Certifications:</span>
+            <span class="wf-hide-in-wire theme-chip text-[10.5px] px-2 py-0.5 rounded-[3px]">Microsoft Fabric DP-600</span>
+            <span class="wf-hide-in-wire text-[10.5px] px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-zinc-800 rounded-[3px]">IBM SkillsBuild AI Analytics</span>
+            <span class="wf-hide-in-wire text-[10.5px] px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-zinc-800 rounded-[3px]">SQL (Simplilearn)</span>
+            <span class="wf-hide-in-wire text-[10.5px] px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-zinc-800 rounded-[3px]">Power BI Desktop (Udemy)</span>
+            <span class="wf-hide-in-wire text-[10.5px] px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-zinc-800 rounded-[3px]">Business Analytics Excel</span>
+            <span class="wf-hide-in-wire text-[10.5px] px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-zinc-800 rounded-[3px]">Python (IITK DG)</span>
+            <span class="wf-hide-in-wire text-[10.5px] px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-zinc-800 rounded-[3px]">Prompt Engineering</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: STACK ==================== -->
+      <section id="slide-3" class="slide-screen">
+        <div class="max-w-6xl w-full mx-auto">
+          <div class="wf-block unvisited inline-block p-1 mb-6">
+            <h2 class="font-display text-[38px] sm:text-[50px] uppercase text-white leading-[0.95]">
+              <span class="type-text" data-text="WHAT I BUILD WITH"></span>
+            </h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-2 text-[12px] text-zinc-400 font-medium">SQL & Cloud</div>
+              <div class="md:col-span-10 flex flex-wrap gap-2">
+                <span class="wf-block unvisited skill-pill primary-theme px-3.5 py-1.5 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider cursor-default">
+                  <span class="type-text" data-text="SQL"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="POSTGRESQL"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="CTEs & WINDOWS"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="SUPABASE"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="MICROSOFT FABRIC"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="AZURE / BLOB"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-2 text-[12px] text-zinc-400 font-medium">BI & Visuals</div>
+              <div class="md:col-span-10 flex flex-wrap gap-2">
+                <span class="wf-block unvisited skill-pill primary-theme px-3.5 py-1.5 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider cursor-default">
+                  <span class="type-text" data-text="POWER BI"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="DAX"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="POWER QUERY"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="STAR SCHEMA"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="TABLEAU"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="LOOKER STUDIO"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-2 text-[12px] text-zinc-400 font-medium">Python & EDA</div>
+              <div class="md:col-span-10 flex flex-wrap gap-2">
+                <span class="wf-block unvisited skill-pill primary-theme px-3.5 py-1.5 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider cursor-default">
+                  <span class="type-text" data-text="PYTHON"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="PANDAS"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="NUMPY"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="MATPLOTLIB"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="SEABORN"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="WEB SCRAPING"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-2 text-[12px] text-zinc-400 font-medium">Excel & Biz</div>
+              <div class="md:col-span-10 flex flex-wrap gap-2">
+                <span class="wf-block unvisited skill-pill primary-theme px-3.5 py-1.5 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider cursor-default">
+                  <span class="type-text" data-text="ADVANCED EXCEL"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="VBA MACROS"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="XLOOKUP & PIVOTS"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="A/B TESTING"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="YOY & KPI ANALYSIS"></span>
+                </span>
+                <span class="wf-block unvisited skill-pill px-3.5 py-1.5 bg-zinc-950 border border-zinc-700 rounded-[2px] font-display text-[17px] sm:text-[19px] tracking-wider text-white cursor-default">
+                  <span class="type-text" data-text="GIT / GITHUB"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: CONTACT ==================== -->
+      <section id="slide-4" class="slide-screen text-center">
+        <div class="max-w-xl w-full mx-auto space-y-4">
+          <canvas id="morph-canvas" class="w-full h-36 sm:h-44 mx-auto block opacity-0 transition-opacity duration-700"></canvas>
+
+          <div class="space-y-3">
+            <div class="wf-block unvisited inline-block p-1">
+              <h2 class="font-display text-[40px] sm:text-[54px] uppercase text-white leading-none tracking-tight">
+                <span class="type-text" data-text="GOT SOMETHING TO BUILD?"></span>
+              </h2>
+            </div>
+
+            <div class="wf-block unvisited max-w-md mx-auto p-1">
+              <p class="text-[13px] text-zinc-400">
+                <span class="type-text" data-text="Junior Data Analyst open to full-time, remote & freelance roles in SQL, Power BI, Python & Excel."></span>
+              </p>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+              <a href="mailto:rohitjaiswal7489@gmail.com" class="wf-block unvisited hero-cta-btn inline-block px-5 py-2.5 font-bold text-[12px] rounded-[5px]">
+                <span class="type-text" data-text="Email Rohit"></span>
+              </a>
+              <a href="tel:+917489594385" class="wf-block unvisited inline-block px-5 py-2.5 bg-zinc-950 border border-zinc-700 hover:border-white text-zinc-200 font-semibold text-[12px] rounded-[5px] transition">
+                <span class="type-text" data-text="+91 74895 94385"></span>
+              </a>
+              <a href="Rohit_Jaiswal_Resume.pdf" download="Rohit_Jaiswal_Data_Analyst_Resume.pdf" class="wf-block unvisited inline-block px-5 py-2.5 bg-zinc-950 border border-zinc-700 hover:border-white text-zinc-200 font-semibold text-[12px] rounded-[5px] transition">
+                <span class="type-text" data-text="Resume PDF ⬇"></span>
+              </a>
+            </div>
+          </div>
+
+          <div id="contact-links" class="pt-4 flex flex-wrap items-center justify-center gap-6 text-[11.5px] text-zinc-400">
+            <a href="https://github.com/Rohitbarkatullahuniversity" target="_blank" class="hover:text-white transition">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/rohit-jaiswal-07a0a440a" target="_blank" class="hover:text-white transition">LinkedIn ↗</a>
+            <a href="mailto:rohitjaiswal7489@gmail.com" class="hover:text-white transition">rohitjaiswal7489@gmail.com ↗</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. SLIDE DECK CONTROLLER + STRICT PER-SLIDE ANIMATION LOCK
+       ===================================================================== */
+    const TOTAL_SLIDES = 5;
+    let currentSlide = 0;
+    let isSlideLocked = true;
+    const slidesTrack = document.getElementById('slides-track');
+    const hudEl = document.getElementById('slide-status-hud');
+    const hudDot = document.getElementById('hud-dot');
+    const hudText = document.getElementById('hud-text');
+
+    function updateSlideLockHUD(locked) {
+      isSlideLocked = locked;
+      if (locked) {
+        hudEl.classList.remove('unlocked');
+        hudDot.className = 'w-2 h-2 rounded-full hero-bullet-dot animate-ping';
+        hudText.textContent = `BUILDING SLIDE ${currentSlide + 1}/${TOTAL_SLIDES} • SCROLL LOCKED`;
+      } else {
+        hudEl.classList.add('unlocked');
+        hudDot.className = 'w-2 h-2 rounded-full hero-bullet-dot';
+        hudText.textContent = currentSlide < TOTAL_SLIDES - 1
+          ? `SLIDE ${currentSlide + 1}/${TOTAL_SLIDES} COMPLETE • SCROLL FOR NEXT ↓`
+          : `SLIDE ${TOTAL_SLIDES}/${TOTAL_SLIDES} COMPLETE • SCROLL UP ↑`;
+      }
+    }
+
+    function updateNavIndicators() {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.slide, 10) === currentSlide);
+      });
+      document.querySelectorAll('.dot-btn').forEach(dot => {
+        const s = parseInt(dot.dataset.slide, 10);
+        dot.className = s === currentSlide
+          ? 'dot-btn active-slide-dot w-2.5 h-2.5 rounded-full transition cursor-pointer'
+          : 'dot-btn w-2.5 h-2.5 rounded-full bg-zinc-700 hover:bg-zinc-500 transition cursor-pointer';
+      });
+    }
+
+    function goToSlide(targetIdx) {
+      if (isSlideLocked) return;
+      if (targetIdx < 0 || targetIdx >= TOTAL_SLIDES || targetIdx === currentSlide) return;
+
+      currentSlide = targetIdx;
+      leadCursorDotTarget = null;
+
+      updateNavIndicators();
+      updateSlideLockHUD(true);
+
+      slidesTrack.style.transform = `translateY(-${currentSlide * 100}%)`;
+
+      setTimeout(() => {
+        buildSlide(currentSlide);
+      }, 520);
+    }
+
+    let lastWheelTime = 0;
+    window.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (isSlideLocked) return;
+      const now = Date.now();
+      if (now - lastWheelTime < 720) return;
+      if (Math.abs(e.deltaY) < 18) return;
+      lastWheelTime = now;
+
+      if (e.deltaY > 0) goToSlide(currentSlide + 1);
+      else goToSlide(currentSlide - 1);
+    }, { passive: false });
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+    }, { passive: false });
+
+    window.addEventListener('touchend', (e) => {
+      if (isSlideLocked) return;
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(deltaY) < 40) return;
+      if (deltaY > 0) goToSlide(currentSlide + 1);
+      else goToSlide(currentSlide - 1);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const navKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '];
+      if (!navKeys.includes(e.key)) return;
+      e.preventDefault();
+      if (isSlideLocked) return;
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Space') {
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        goToSlide(currentSlide - 1);
+      }
+    }, { passive: false });
+
+    document.querySelectorAll('[data-slide]').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.dataset.slide, 10);
+        goToSlide(idx);
+      });
+    });
+
+    /* =====================================================================
+       1. INJECT CORNER RESIZE HANDLES ON ALL BLUEPRINT WIREFRAMES
+       ===================================================================== */
+    document.querySelectorAll('.wf-block').forEach(block => {
+      ['wf-tl', 'wf-tr', 'wf-bl', 'wf-br'].forEach(pos => {
+        const handle = document.createElement('span');
+        handle.className = `wf-handle ${pos}`;
+        block.appendChild(handle);
+      });
+    });
+
+    /* =====================================================================
+       2. FULL 12-CURSOR SWARM SYNCED LIVE WITH WEBSITE INTERFACE COLOR
+       ===================================================================== */
+    const swarmCanvas = document.getElementById('swarm-canvas');
+    const sCtx = swarmCanvas.getContext('2d');
+    let W = swarmCanvas.width = window.innerWidth;
+    let H = swarmCanvas.height = window.innerHeight;
+
+    const CURSOR_LABELS = [
+      'Power BI', 'Excel', 'Python', 'SQL',
+      'Power BI', 'Excel', 'Python', 'SQL',
+      'Power BI', 'Excel', 'Python', 'SQL'
+    ];
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      return {
+        r: parseInt(clean.substring(0, 2), 16),
+        g: parseInt(clean.substring(2, 4), 16),
+        b: parseInt(clean.substring(4, 6), 16)
+      };
+    }
+
+    let currentSwarmRgb = { r: 255, g: 255, b: 255 };
+    let targetSwarmRgb  = { r: 255, g: 255, b: 255 };
+    let currentSwarmTextColor = '#050505';
+    let liveAccentRgbStr = 'rgb(255, 255, 255)';
+
+    let swarmState = 'orbit';
+    let activeTargets = [];
+    let leadCursorDotTarget = null;
+    const watermarkBoxEl = document.getElementById('hero-watermark-box');
+
+    let safeIdleAnchors = Array.from({ length: CURSOR_LABELS.length }, (_, i) => ({
+      x: i % 2 === 0 ? 36 : W - 118,
+      y: 84 + Math.floor(i / 2) * 86
+    }));
+
+    function rectClearance(px, py, rect, boxW, boxH) {
+      const cLeft = px - 6;
+      const cRight = px + boxW;
+      const cTop = py - 6;
+      const cBottom = py + boxH;
+
+      const dx = Math.max(rect.left - cRight, cLeft - rect.right, 0);
+      const dy = Math.max(rect.top - cBottom, cTop - rect.bottom, 0);
+
+      if (dx === 0 && dy === 0) {
+        const overlapX = Math.min(cRight, rect.right) - Math.max(cLeft, rect.left);
+        const overlapY = Math.min(cBottom, rect.bottom) - Math.max(cTop, rect.top);
+        return -Math.min(overlapX, overlapY) - 25;
+      }
+      return Math.hypot(dx, dy);
+    }
+
+    function computeSafeIdleSpots(slideIdx = currentSlide) {
+      const slideEl = document.getElementById(`slide-${slideIdx}`);
+      if (!slideEl) return;
+
+      const strictBoxes = [];
+      const softBoxes = [];
+
+      slideEl.querySelectorAll('.wf-block, #morph-canvas, #contact-links').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) return;
+        const padded = {
+          left: r.left - 12,
+          right: r.right + 12,
+          top: r.top - 10,
+          bottom: r.bottom + 10
+        };
+        if (el.id === 'hero-watermark-box') {
+          softBoxes.push(padded);
+        } else {
+          strictBoxes.push(padded);
+        }
+      });
+
+      const minX = 24;
+      const maxX = Math.max(minX + 60, W - 122);
+      const minY = 72;
+      const maxY = Math.max(minY + 60, H - 62);
+      const cols = 15;
+      const rows = 10;
+      const cursorW = 82;
+      const cursorH = 32;
+
+      const candidates = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = minX + (c / (cols - 1)) * (maxX - minX);
+          const y = minY + (r / (rows - 1)) * (maxY - minY);
+
+          let minStrict = 9999;
+          for (const box of strictBoxes) {
+            minStrict = Math.min(minStrict, rectClearance(x, y, box, cursorW, cursorH));
+          }
+
+          let minSoft = 9999;
+          for (const box of softBoxes) {
+            minSoft = Math.min(minSoft, rectClearance(x, y, box, cursorW, cursorH));
+          }
+
+          const score = (minStrict > 0 ? 2000 + Math.min(minStrict, 120) : minStrict * 12)
+                      + (minSoft > 0 ? Math.min(minSoft, 50) * 0.4 : minSoft * 0.5);
+
+          candidates.push({ x, y, score, clear: minStrict > 0 });
+        }
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+
+      const chosen = [];
+      const spacingPasses = [105, 78, 55, 36];
+
+      for (const minDist of spacingPasses) {
+        for (const cand of candidates) {
+          if (chosen.length >= CURSOR_LABELS.length) break;
+          if (minDist > 40 && !cand.clear) continue;
+          const farEnough = chosen.every(p => Math.hypot(p.x - cand.x, p.y - cand.y) >= minDist);
+          if (farEnough) chosen.push({ x: cand.x, y: cand.y });
+        }
+        if (chosen.length >= CURSOR_LABELS.length) break;
+      }
+
+      for (const cand of candidates) {
+        if (chosen.length >= CURSOR_LABELS.length) break;
+        chosen.push({ x: cand.x, y: cand.y });
+      }
+
+      if (chosen.length === CURSOR_LABELS.length) {
+        safeIdleAnchors = chosen;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      W = swarmCanvas.width = window.innerWidth;
+      H = swarmCanvas.height = window.innerHeight;
+      computeSafeIdleSpots(currentSlide);
+    });
+
+    class SwarmCursor {
+      constructor(label, index) {
+        this.name = label;
+        this.index = index;
+        this.angle = (index / CURSOR_LABELS.length) * Math.PI * 2;
+        this.floatPhase = index * 1.15;
+        this.orbitRadius = 66 + (index % 3) * 19;
+        this.x = W * 0.5 + Math.cos(this.angle) * this.orbitRadius;
+        this.y = H * 0.5 + Math.sin(this.angle) * this.orbitRadius;
+        this.targetEl = null;
+        this.clickRipple = 0;
+      }
+
+      triggerClickRipple() {
+        this.clickRipple = 1;
+      }
+
+      glideTo(tx, ty, smoothness, dt) {
+        const factor = 1 - Math.pow(smoothness, dt);
+        this.x += (tx - this.x) * factor;
+        this.y += (ty - this.y) * factor;
+      }
+
+      update(dt) {
+        if (this.clickRipple > 0) this.clickRipple = Math.max(0, this.clickRipple - 0.032 * dt);
+
+        if (swarmState === 'orbit') {
+          this.angle += 0.055 * dt;
+          const tx = W * 0.5 + Math.cos(this.angle) * this.orbitRadius;
+          const ty = H * 0.5 + Math.sin(this.angle) * this.orbitRadius;
+          this.glideTo(tx, ty, 0.82, dt);
+          return;
+        }
+
+        if (swarmState === 'explode') {
+          const tx = W * 0.5 + Math.cos(this.angle) * (W * 0.40);
+          const ty = H * 0.5 + Math.sin(this.angle) * (H * 0.36);
+          this.glideTo(tx, ty, 0.88, dt);
+          return;
+        }
+
+        if (this.index === 0 && currentSlide === 0 && leadCursorDotTarget) {
+          const r = leadCursorDotTarget.getBoundingClientRect();
+          const tx = r.left + r.width * 0.5;
+          const ty = r.top + r.height * 0.5;
+          this.glideTo(tx, ty, 0.88, dt);
+          return;
+        }
+
+        if (this.index < 4 && currentSlide === 0 && watermarkBoxEl && watermarkBoxEl.classList.contains('blueprint')) {
+          const r = watermarkBoxEl.getBoundingClientRect();
+          const progress = parseFloat(watermarkBoxEl.dataset.typeProgress || '0.04');
+          const spreadX = (this.index - 1.5) * 26;
+          const spreadY = [0.22, 0.42, 0.62, 0.78][this.index];
+          const tx = Math.min(r.right - 12, Math.max(r.left + 12, r.left + r.width * progress + spreadX));
+          const ty = r.top + r.height * spreadY;
+          this.glideTo(tx, ty, 0.88, dt);
+          return;
+        }
+
+        if (!this.targetEl || !this.targetEl.classList.contains('blueprint')) {
+          const candidates = activeTargets.filter(el => el.classList.contains('blueprint'));
+          this.targetEl = candidates.length > 0 ? candidates[this.index % candidates.length] : null;
+        }
+
+        if (this.targetEl) {
+          const r = this.targetEl.getBoundingClientRect();
+          const progress = parseFloat(this.targetEl.dataset.typeProgress || '0.25');
+          const tx = r.left + r.width * Math.min(0.94, Math.max(0.08, progress));
+          const ty = r.top + r.height * 0.5;
+          this.glideTo(tx, ty, 0.90, dt);
+        } else {
+          this.floatPhase += 0.015 * dt;
+          const anchor = safeIdleAnchors[this.index] || { x: 36, y: 84 };
+          const tx = anchor.x + Math.sin(this.floatPhase) * 6;
+          const ty = anchor.y + Math.cos(this.floatPhase * 0.85) * 4;
+          this.glideTo(tx, ty, 0.93, dt);
+        }
+      }
+
+      draw(ctx) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+
+        if (this.clickRipple > 0) {
+          ctx.beginPath();
+          ctx.arc(0, 0, (1 - this.clickRipple) * 22 + 4, 0, Math.PI * 2);
+          ctx.strokeStyle = liveAccentRgbStr;
+          ctx.globalAlpha = this.clickRipple * 0.85;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 13);
+        ctx.lineTo(3.8, 9.8);
+        ctx.lineTo(7, 15);
+        ctx.lineTo(8.8, 14);
+        ctx.lineTo(5.6, 8.8);
+        ctx.lineTo(10.5, 8.8);
+        ctx.closePath();
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#050505';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        const padX = 5.5;
+        const textW = ctx.measureText(this.name).width;
+
+        ctx.shadowColor = liveAccentRgbStr;
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = liveAccentRgbStr;
+        ctx.beginPath();
+        ctx.roundRect(9, 11, textW + padX * 2, 15.5, 2.5);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = currentSwarmTextColor;
+        ctx.fillText(this.name, 9 + padX, 21.5);
+        ctx.restore();
+      }
+    }
+
+    const cursors = CURSOR_LABELS.map((label, i) => new SwarmCursor(label, i));
+
+    let lastFrameTime = performance.now();
+    function animateCursors(now) {
+      const dt = Math.min(2.5, (now - lastFrameTime) / 16.667);
+      lastFrameTime = now;
+
+      const colorFactor = 1 - Math.pow(0.935, dt);
+      currentSwarmRgb.r += (targetSwarmRgb.r - currentSwarmRgb.r) * colorFactor;
+      currentSwarmRgb.g += (targetSwarmRgb.g - currentSwarmRgb.g) * colorFactor;
+      currentSwarmRgb.b += (targetSwarmRgb.b - currentSwarmRgb.b) * colorFactor;
+      liveAccentRgbStr = `rgb(${Math.round(currentSwarmRgb.r)}, ${Math.round(currentSwarmRgb.g)}, ${Math.round(currentSwarmRgb.b)})`;
+
+      sCtx.clearRect(0, 0, W, H);
+      for (const c of cursors) {
+        c.update(dt);
+        c.draw(sCtx);
+      }
+      requestAnimationFrame(animateCursors);
+    }
+    requestAnimationFrame(animateCursors);
+
+    /* =====================================================================
+       3. UNHURRIED, READABLE TYPEWRITER ENGINE
+       ===================================================================== */
+    let activeTypingTimers = [];
+
+    function clearTypingTimers() {
+      activeTypingTimers.forEach(id => {
+        clearTimeout(id);
+        clearInterval(id);
+      });
+      activeTypingTimers = [];
+    }
+
+    function typewriteBlock(block, delayMs, onComplete) {
+      const startTimer = setTimeout(() => {
+        const spans = Array.from(block.querySelectorAll('.type-text'));
+        const totalChars = spans.reduce((sum, s) => sum + (s.dataset.text || '').length, 0);
+
+        if (totalChars === 0) {
+          block.classList.remove('blueprint');
+          if (onComplete) onComplete();
+          return;
+        }
+
+        let currentChar = 0;
+        const isWatermark = block.id === 'hero-watermark-box';
+        const stepSize = isWatermark ? 1 : (totalChars > 95 ? 2 : 1);
+        const intervalMs = isWatermark ? 135 : (totalChars > 70 ? 34 : 44);
+
+        spans[0].classList.add('typing-caret');
+
+        const timer = setInterval(() => {
+          currentChar += stepSize;
+          block.dataset.typeProgress = Math.min(1, currentChar / totalChars).toFixed(2);
+
+          if (isWatermark) {
+            cursors[currentChar % 4].triggerClickRipple();
+          }
+
+          let remaining = currentChar;
+          spans.forEach(span => {
+            const full = span.dataset.text || '';
+            if (remaining >= full.length) {
+              span.textContent = full;
+              span.classList.remove('typing-caret');
+              remaining -= full.length;
+            } else if (remaining > 0) {
+              span.textContent = full.slice(0, remaining);
+              span.classList.add('typing-caret');
+              remaining = 0;
+            } else {
+              span.textContent = '';
+            }
+          });
+
+          if (currentChar >= totalChars) {
+            clearInterval(timer);
+            spans.forEach(s => {
+              s.textContent = s.dataset.text || '';
+              s.classList.remove('typing-caret');
+            });
+            block.classList.remove('blueprint');
+            if (onComplete) onComplete();
+          }
+        }, intervalMs);
+
+        activeTypingTimers.push(timer);
+      }, delayMs);
+
+      activeTypingTimers.push(startTimer);
+    }
+
+    /* =====================================================================
+       4. SLOW & CONTINUOUS INFINITE COLOR LOOP (INTERFACE + SWARM SYNCED)
+       ===================================================================== */
+    const THEME_PALETTES = {
+      white: {
+        accent: '#ffffff',
+        stroke: 'rgba(255, 255, 255, 0.45)',
+        nameStroke: '#ffffff',
+        btnBg: '#ffffff',
+        btnText: '#050505',
+        glow: 'rgba(255, 255, 255, 0.14)',
+        tint: 'rgba(255, 255, 255, 0.06)'
+      },
+      coral: {
+        accent: '#f43f5e',
+        stroke: '#f43f5e',
+        nameStroke: '#f43f5e',
+        btnBg: '#f43f5e',
+        btnText: '#ffffff',
+        glow: 'rgba(244, 63, 94, 0.30)',
+        tint: 'rgba(244, 63, 94, 0.15)'
+      },
+      green: {
+        accent: '#22c55e',
+        stroke: '#22c55e',
+        nameStroke: '#22c55e',
+        btnBg: '#22c55e',
+        btnText: '#050505',
+        glow: 'rgba(34, 197, 94, 0.30)',
+        tint: 'rgba(34, 197, 94, 0.14)'
+      },
+      cyan: {
+        accent: '#38bdf8',
+        stroke: '#38bdf8',
+        nameStroke: '#38bdf8',
+        btnBg: '#38bdf8',
+        btnText: '#050505',
+        glow: 'rgba(56, 189, 248, 0.30)',
+        tint: 'rgba(56, 189, 248, 0.15)'
+      },
+      purple: {
+        accent: '#a855f7',
+        stroke: '#a855f7',
+        nameStroke: '#a855f7',
+        btnBg: '#a855f7',
+        btnText: '#ffffff',
+        glow: 'rgba(168, 85, 247, 0.30)',
+        tint: 'rgba(168, 85, 247, 0.15)'
+      },
+      blue: {
+        accent: '#3b82f6',
+        stroke: '#3b82f6',
+        nameStroke: '#3b82f6',
+        btnBg: '#3b82f6',
+        btnText: '#ffffff',
+        glow: 'rgba(59, 130, 246, 0.32)',
+        tint: 'rgba(59, 130, 246, 0.15)'
+      },
+      pink: {
+        accent: '#ec4899',
+        stroke: '#ec4899',
+        nameStroke: '#ec4899',
+        btnBg: '#ec4899',
+        btnText: '#ffffff',
+        glow: 'rgba(236, 72, 153, 0.30)',
+        tint: 'rgba(236, 72, 153, 0.15)'
+      },
+      yellow: {
+        accent: '#facc15',
+        stroke: '#facc15',
+        nameStroke: '#facc15',
+        btnBg: '#facc15',
+        btnText: '#050505',
+        glow: 'rgba(250, 204, 21, 0.28)',
+        tint: 'rgba(250, 204, 21, 0.13)'
+      }
+    };
+
+    const CONTINUOUS_CYCLE = [
+      { theme: 'coral',  dotId: 'dot-coral'  },
+      { theme: 'green',  dotId: 'dot-green'  },
+      { theme: 'cyan',   dotId: 'dot-cyan'   },
+      { theme: 'purple', dotId: 'dot-purple' },
+      { theme: 'blue',   dotId: 'dot-blue'   },
+      { theme: 'pink',   dotId: 'dot-pink'   },
+      { theme: 'yellow', dotId: 'dot-yellow' }
+    ];
+
+    let colorLoopTimer = null;
+    let colorStepTimers = [];
+    let currentColorIdx = 0;
+
+    function stopContinuousColorCycle() {
+      if (colorLoopTimer) {
+        clearInterval(colorLoopTimer);
+        colorLoopTimer = null;
+      }
+      colorStepTimers.forEach(t => clearTimeout(t));
+      colorStepTimers = [];
+      leadCursorDotTarget = null;
+    }
+
+    function applyTheme(name, dotEl = null) {
+      const t = THEME_PALETTES[name] || THEME_PALETTES.yellow;
+      const root = document.documentElement;
+      root.style.setProperty('--theme-accent', t.accent);
+      root.style.setProperty('--theme-stroke', t.stroke);
+      root.style.setProperty('--theme-name-stroke', t.nameStroke);
+      root.style.setProperty('--theme-btn-bg', t.btnBg);
+      root.style.setProperty('--theme-btn-text', t.btnText);
+      root.style.setProperty('--theme-glow', t.glow);
+      root.style.setProperty('--theme-tint', t.tint);
+
+      targetSwarmRgb = hexToRgb(t.accent);
+      currentSwarmTextColor = t.btnText;
+
+      document.querySelectorAll('.palette-dot').forEach(d => d.classList.remove('active-dot'));
+      if (dotEl) dotEl.classList.add('active-dot');
+    }
+
+    function triggerColorStep(index, useCursorTap = false) {
+      const step = CONTINUOUS_CYCLE[index % CONTINUOUS_CYCLE.length];
+      const dotEl = document.getElementById(step.dotId);
+
+      if (useCursorTap && currentSlide === 0 && dotEl) {
+        leadCursorDotTarget = dotEl;
+        const clickTimer = setTimeout(() => {
+          document.getElementById('slide-0').classList.add('hero-color-active');
+          applyTheme(step.theme, dotEl);
+          cursors[0].triggerClickRipple();
+          const releaseTimer = setTimeout(() => {
+            leadCursorDotTarget = null;
+          }, 360);
+          colorStepTimers.push(releaseTimer);
+        }, 460);
+        colorStepTimers.push(clickTimer);
+      } else {
+        document.getElementById('slide-0').classList.add('hero-color-active');
+        applyTheme(step.theme, dotEl);
+      }
+    }
+
+    function startContinuousColorCycle(startIndex = 0, unlockAfterFirst = false) {
+      stopContinuousColorCycle();
+      const bar = document.getElementById('theme-palette-bar');
+      bar.classList.add('visible');
+
+      currentColorIdx = startIndex % CONTINUOUS_CYCLE.length;
+      triggerColorStep(currentColorIdx, unlockAfterFirst);
+
+      if (unlockAfterFirst) {
+        colorStepTimers.push(setTimeout(() => {
+          computeSafeIdleSpots(0);
+          updateSlideLockHUD(false);
+        }, 1100));
+      }
+
+      colorLoopTimer = setInterval(() => {
+        currentColorIdx = (currentColorIdx + 1) % CONTINUOUS_CYCLE.length;
+        triggerColorStep(currentColorIdx, false);
+      }, 2800);
+    }
+
+    document.querySelectorAll('.palette-dot').forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        document.getElementById('slide-0').classList.add('hero-color-active');
+        applyTheme(dot.dataset.theme, dot);
+        startContinuousColorCycle(idx, false);
+      });
+    });
+
+    /* =====================================================================
+       5. PER-SLIDE ANIMATION ORCHESTRATOR & EMPTY-SPACE PARKING
+       ===================================================================== */
+    function buildSlide(slideIdx) {
+      const slideEl = document.getElementById(`slide-${slideIdx}`);
+      if (!slideEl) return;
+
+      if (slideEl.dataset.built === 'true') {
+        computeSafeIdleSpots(slideIdx);
+        updateSlideLockHUD(false);
+        return;
+      }
+
+      slideEl.dataset.built = 'true';
+      updateSlideLockHUD(true);
+
+      const blocks = Array.from(slideEl.querySelectorAll('.wf-block'));
+      let remaining = blocks.length;
+
+      blocks.forEach(b => {
+        b.classList.remove('unvisited');
+        b.classList.add('blueprint');
+        activeTargets.push(b);
+      });
+
+      if (slideIdx === 4) {
+        setTimeout(() => {
+          document.getElementById('morph-canvas').style.opacity = '1';
+          startMorphLoop();
+        }, 700);
+      }
+
+      blocks.forEach((block, idx) => {
+        const isWatermark = block.id === 'hero-watermark-box';
+        const stagger = slideIdx === 3 ? 105 : 210;
+        const delay = isWatermark ? 380 : (slideIdx === 0 ? 780 + idx * 175 : 520 + idx * stagger);
+
+        typewriteBlock(block, delay, () => {
+          activeTargets = activeTargets.filter(t => t !== block);
+          remaining--;
+
+          if (remaining <= 0) {
+            computeSafeIdleSpots(slideIdx);
+
+            if (slideIdx === 0) {
+              startContinuousColorCycle(0, true);
+            } else {
+              setTimeout(() => updateSlideLockHUD(false), 300);
+            }
+          }
+        });
+      });
+    }
+
+    function startFullSequence() {
+      stopContinuousColorCycle();
+      clearTypingTimers();
+      currentSlide = 0;
+      activeTargets = [];
+      updateNavIndicators();
+      updateSlideLockHUD(true);
+      slidesTrack.style.transform = 'translateY(0%)';
+
+      document.querySelectorAll('.slide-screen').forEach(s => { s.dataset.built = 'false'; });
+      document.querySelectorAll('.wf-block').forEach(b => {
+        b.classList.remove('blueprint');
+        b.classList.add('unvisited');
+        b.dataset.typeProgress = '0';
+      });
+      document.querySelectorAll('.type-text').forEach(s => {
+        s.textContent = '';
+        s.classList.remove('typing-caret');
+      });
+
+      document.getElementById('slide-0').classList.remove('hero-color-active');
+      document.getElementById('theme-palette-bar').classList.remove('visible');
+      applyTheme('white', null);
+      currentSwarmRgb = { r: 255, g: 255, b: 255 };
+      document.getElementById('morph-canvas').style.opacity = '0';
+
+      const badge = document.getElementById('center-code-badge');
+      badge.style.opacity = '1';
+      badge.style.transform = 'translate(-50%, -50%) scale(1)';
+
+      const scan = document.getElementById('scan-bundle');
+      scan.classList.remove('run-scan');
+      void scan.offsetWidth;
+      scan.classList.add('run-scan');
+
+      swarmState = 'orbit';
+
+      setTimeout(() => {
+        swarmState = 'explode';
+        badge.style.opacity = '0';
+        badge.style.transform = 'translate(-50%, -50%) scale(0.6)';
+      }, 950);
+
+      setTimeout(() => {
+        swarmState = 'build';
+        buildSlide(0);
+      }, 1350);
+    }
+
+    window.addEventListener('load', startFullSequence);
+
+    document.getElementById('rebuild-btn').addEventListener('click', () => {
+      startFullSequence();
+    });
+
+    /* =====================================================================
+       6. FOOTER STIPPLED PARTICLE MORPH (ROHIT -> HEART -> HIRE ME)
+       ===================================================================== */
+    const morphCanvas = document.getElementById('morph-canvas');
+    const mCtx = morphCanvas.getContext('2d');
+    const MW = morphCanvas.width = 560;
+    const MH = morphCanvas.height = 160;
+
+    function sampleTextDots(text) {
+      const off = document.createElement('canvas');
+      off.width = MW;
+      off.height = MH;
+      const oCtx = off.getContext('2d');
+      oCtx.fillStyle = '#ffffff';
+      oCtx.font = '900 108px "Anton", sans-serif';
+      oCtx.textAlign = 'center';
+      oCtx.textBaseline = 'middle';
+      oCtx.fillText(text, MW / 2, MH / 2 + 6);
+
+      const data = oCtx.getImageData(0, 0, MW, MH).data;
+      const pts = [];
+      for (let i = 0; i < 6500; i++) {
+        const rx = Math.floor(Math.random() * MW);
+        const ry = Math.floor(Math.random() * MH);
+        if (data[(ry * MW + rx) * 4 + 3] > 128) pts.push({ x: rx, y: ry });
+      }
+      return pts.length ? pts : [{ x: MW / 2, y: MH / 2 }];
+    }
+
+    function sampleHeartDots() {
+      const pts = [];
+      for (let i = 0; i < 720; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(Math.random());
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        pts.push({ x: MW / 2 + hx * 4.1 * r, y: MH / 2 + hy * 4.1 * r - 4 });
+      }
+      return pts;
+    }
+
+    const morphShapes = [sampleTextDots('ROHIT'), sampleHeartDots(), sampleTextDots('HIRE ME')];
+    let currentMorph = 0;
+    let morphStarted = false;
+
+    const stippleDots = Array.from({ length: 720 }, (_, i) => {
+      const pt = morphShapes[0][i % morphShapes[0].length];
+      return {
+        x: Math.random() * MW,
+        y: -40 - Math.random() * 120,
+        tx: pt.x,
+        ty: pt.y,
+        size: Math.random() > 0.4 ? 2.2 : 1.5,
+        isAccent: i % 8 === 0
+      };
+    });
+
+    function startMorphLoop() {
+      if (morphStarted) return;
+      morphStarted = true;
+      setInterval(() => {
+        currentMorph = (currentMorph + 1) % morphShapes.length;
+        const nextPts = morphShapes[currentMorph];
+        stippleDots.forEach((d, i) => {
+          const pt = nextPts[i % nextPts.length];
+          d.tx = pt.x;
+          d.ty = pt.y;
+        });
+      }, 3400);
+    }
+
+    function renderMorph() {
+      mCtx.clearRect(0, 0, MW, MH);
+      for (const d of stippleDots) {
+        d.x += (d.tx - d.x) * 0.065;
+        d.y += (d.ty - d.y) * 0.065;
+        mCtx.fillStyle = d.isAccent ? liveAccentRgbStr : '#f4f4f5';
+        mCtx.fillRect(d.x, d.y, d.size, d.size);
+      }
+      requestAnimationFrame(renderMorph);
+    }
+    renderMorph();
+  </script>
+</body>
+</html>
